@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather & AQI Intelligence Dashboard</title>
+    <title>Weather &amp; AQI Intelligence Dashboard</title>
+    <meta name="description" content="Live weather, real-time air quality index, pollutant breakdown, AMBU's clean-air action plan and an interactive map.">
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
     <style>
         * {
@@ -76,7 +77,7 @@
         /* HEADER */
         header {
             text-align: center;
-            padding: 40px 20px;
+            padding: 40px 20px 30px;
         }
 
         header h1 {
@@ -90,6 +91,46 @@
             font-size: 20px;
             color: #e2e8f0;
         }
+
+        /* HEADER ACTION BUTTONS */
+        .header-actions {
+            margin-top: 22px;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hbtn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 30px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.18);
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: transform .2s, box-shadow .2s, background .2s;
+        }
+
+        .hbtn:hover { transform: translateY(-2px) scale(1.02); }
+
+        .hbtn-ambu {
+            background: linear-gradient(90deg, #0ea5e9, #2563eb);
+            border-color: transparent;
+        }
+        .hbtn-ambu:hover { box-shadow: 0 0 24px rgba(37,99,235,0.55); }
+
+        .hbtn-hunt {
+            background: linear-gradient(90deg, #f59e0b, #d97706);
+            border-color: transparent;
+        }
+        .hbtn-hunt:hover { box-shadow: 0 0 24px rgba(245,158,11,0.5); }
 
         /* SEARCH SECTION */
         .search-section {
@@ -229,6 +270,111 @@
             margin-top: 10px;
         }
 
+        /* POLLUTANT BREAKDOWN */
+        .pollutant-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .pollutant {
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 14px;
+            padding: 14px 10px;
+            text-align: center;
+        }
+
+        .pollutant span {
+            display: block;
+            font-size: 12px;
+            letter-spacing: 0.6px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .pollutant strong { font-size: 18px; color: #e2e8f0; }
+        .pollutant small { display: block; font-size: 11px; color: #64748b; margin-top: 3px; }
+
+        /* AMBU AQI ACTION PLAN */
+        .plan-card {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-left: 5px solid #38bdf8;
+            border-radius: 18px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+
+        .plan-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .plan-badge {
+            font-weight: 700;
+            font-size: 13px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(56,189,248,0.15);
+            border: 1px solid rgba(56,189,248,0.4);
+            color: #7dd3fc;
+        }
+
+        .plan-tier { font-weight: 700; font-size: 15px; color: #fbbf24; }
+
+        .plan-gap { font-size: 14px; line-height: 1.65; color: #cbd5e1; margin-bottom: 12px; }
+
+        .rec {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #cbd5e1;
+            padding: 9px 0;
+            border-bottom: 1px dashed rgba(148,163,184,0.18);
+        }
+        .rec:last-child { border-bottom: 0; }
+        .rec i { font-style: normal; }
+
+        .plan-notes { margin-bottom: 8px; }
+
+        .clean-fact {
+            margin-top: 16px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            background: rgba(56,189,248,0.07);
+            border: 1px solid rgba(56,189,248,0.18);
+        }
+
+        .clean-fact h4 {
+            font-size: 12px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #fbbf24;
+            margin-bottom: 8px;
+        }
+
+        .clean-fact p { font-size: 13.5px; line-height: 1.6; color: #cbd5e1; margin-bottom: 6px; }
+
+        .ambu-cta {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 12px 24px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            color: #fff;
+            background: linear-gradient(90deg, #0ea5e9, #2563eb);
+        }
+
         /* FORECAST CONTAINER */
         .forecast-card {
             background: rgba(15, 23, 42, 0.75);
@@ -240,7 +386,7 @@
             font-size: 15px;
         }
 
-        /* MAP AREA */
+        /* MAP AREA — identical styling/tiles to the AMBU website */
         #map {
             width: 100%;
             height: 450px;
@@ -248,6 +394,12 @@
             margin-top: 15px;
             border: 1px solid rgba(255,255,255,0.1);
             z-index: 1;
+        }
+
+        /* Same dark-map treatment used on ambu-the-weather-forecaster.netlify.app
+           (key-free OpenStreetMap tiles, darkened with a CSS filter) */
+        .leaflet-tile-pane {
+            filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.7);
         }
 
         /* FOOTER */
@@ -260,18 +412,13 @@
 
         /* RESPONSIVE DESIGN */
         @media(max-width: 1100px){
-            .dashboard {
-                grid-template-columns: 1fr;
-            }
-            header h1 {
-                font-size: 36px;
-            }
+            .dashboard { grid-template-columns: 1fr; }
+            header h1 { font-size: 36px; }
         }
 
         @media(max-width: 600px){
-            .weather-grid {
-                grid-template-columns: 1fr;
-            }
+            .weather-grid { grid-template-columns: 1fr; }
+            .pollutant-grid { grid-template-columns: repeat(2, 1fr); }
         }
     </style>
 </head>
@@ -286,8 +433,12 @@
     <div class="overlay"></div>
 
     <header>
-        <h1>Weather & AQI Intelligence</h1>
-        <p>Real-Time Weather • AQI • 3-Day Forecast • Interactive Map</p>
+        <h1>Weather &amp; AQI Intelligence</h1>
+        <p>Real-Time Weather • Live AQI • Pollutant Breakdown • 3-Day Forecast • Interactive Map</p>
+        <div class="header-actions">
+            <a class="hbtn hbtn-ambu" href="https://ambu-the-weather-forecaster.netlify.app/chatbot.html" target="_blank" rel="noopener">🤖 Consult AMBU</a>
+            <a class="hbtn hbtn-hunt" href="https://ambu-the-weather-forecaster.netlify.app" target="_blank" rel="noopener">🧭 New Hunt</a>
+        </div>
     </header>
 
     <div class="search-section">
@@ -337,12 +488,28 @@
                     Awaiting location dataset to populate forecast elements.
                 </div>
             </div>
+
+            <h2 style="margin-top: 35px;">AMBU's Clean-Air Action Plan</h2>
+            <div id="aqiPlan">
+                <div class="forecast-card">
+                    Select a location to receive AMBU's graded recommendations for pushing this city's AQI below 50.
+                </div>
+            </div>
         </div>
 
         <div class="card">
             <h2>Air Quality Index (AQI)</h2>
             <div class="aqi-circle" id="aqiCircle">--</div>
             <div class="aqi-status" id="aqiStatus">No Active Location Selected</div>
+
+            <div class="pollutant-grid" id="pollutantGrid">
+                <div class="pollutant"><span>PM2.5</span><strong id="pm25">--</strong><small>µg/m³</small></div>
+                <div class="pollutant"><span>PM10</span><strong id="pm10">--</strong><small>µg/m³</small></div>
+                <div class="pollutant"><span>NO₂</span><strong id="no2">--</strong><small>µg/m³</small></div>
+                <div class="pollutant"><span>O₃</span><strong id="o3">--</strong><small>µg/m³</small></div>
+                <div class="pollutant"><span>SO₂</span><strong id="so2">--</strong><small>µg/m³</small></div>
+                <div class="pollutant"><span>CO</span><strong id="co">--</strong><small>µg/m³</small></div>
+            </div>
 
             <h2 style="margin-top: 35px;">Interactive Geolocation Map</h2>
             <div id="map"></div>
@@ -351,18 +518,21 @@
     </div>
 
     <div class="footer">
-        Weather Intelligence Dashboard Engine
+        Weather Intelligence Dashboard Engine • Powered by AMBU
     </div>
 
     <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
     <script>
         /////////////////////////////////////////////////////
         // INITIALIZE MAP LAYERS
+        // Same key-free OpenStreetMap tiles used on the AMBU
+        // website; darkened via the .leaflet-tile-pane filter.
         /////////////////////////////////////////////////////
         let map = L.map('map').setView([22.9734, 78.6569], 5);
 
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-            attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap contributors'
         }).addTo(map);
 
         let marker;
@@ -394,6 +564,7 @@
                 displayCoordinates(lat, lon);
                 updateMap(lat, lon, city);
                 fetchWeather(lat, lon);
+                fetchAirQuality(lat, lon, city);
             } catch (error) {
                 console.error("Geocoding fetch exception:", error);
                 alert("Error attempting to pinpoint location.");
@@ -401,7 +572,7 @@
         }
 
         function displayCoordinates(lat, lon) {
-            document.getElementById("coordinatesBox").innerHTML = 
+            document.getElementById("coordinatesBox").innerHTML =
                 `Coordinates: ${parseFloat(lat).toFixed(4)} , ${parseFloat(lon).toFixed(4)}`;
         }
 
@@ -437,50 +608,212 @@
 
                 let current = data.current_weather;
 
-                // Bind Live Values to DOM Elements
                 document.getElementById("temp").innerHTML = current.temperature + " °C";
                 document.getElementById("wind").innerHTML = current.windspeed + " km/h";
-                document.getElementById("humidity").innerHTML = (data.hourly.relativehumidity_2m ? data.hourly.relativehumidity_2m[0] : '--') + " %";
-                document.getElementById("pressure").innerHTML = (data.hourly.surface_pressure ? Math.round(data.hourly.surface_pressure[0]) : '--') + " hPa";
-                document.getElementById("visibility").innerHTML = (data.hourly.visibility ? Math.round(data.hourly.visibility[0] / 1000) : '--') + " km";
+                document.getElementById("humidity").innerHTML = (data.hourly && data.hourly.relativehumidity_2m ? data.hourly.relativehumidity_2m[0] : '--') + " %";
+                document.getElementById("pressure").innerHTML = (data.hourly && data.hourly.surface_pressure ? Math.round(data.hourly.surface_pressure[0]) : '--') + " hPa";
+                document.getElementById("visibility").innerHTML = (data.hourly && data.hourly.visibility ? Math.round(data.hourly.visibility[0] / 1000) : '--') + " km";
                 document.getElementById("condition").innerHTML = weatherCondition(current.weathercode);
 
                 generateForecast(data);
-                generateAQI();
             } catch (error) {
                 console.error("Weather Engine Processing Failure:", error);
             }
         }
 
         /////////////////////////////////////////////////////
-        // SIMULATED ENVIRONMENTAL INTEGRITY (AQI)
+        // LIVE AIR QUALITY (Open-Meteo Air Quality API)
+        // Real measured data — no simulation, no API key.
         /////////////////////////////////////////////////////
-        function generateAQI() {
-            let aqi = Math.floor(Math.random() * 280) + 20;
-            let status = "";
-            let color = "";
+        async function fetchAirQuality(lat, lon, placeName) {
+            const circle = document.getElementById("aqiCircle");
+            const statusEl = document.getElementById("aqiStatus");
+            circle.innerHTML = "…";
+            statusEl.innerHTML = "Reading the air…";
 
-            if (aqi <= 50) {
-                status = "Good";
-                color = "#22c55e";
-            } else if (aqi <= 100) {
-                status = "Moderate";
-                color = "#eab308";
-            } else if (aqi <= 200) {
-                status = "Poor";
-                color = "#f97316";
-            } else {
-                status = "Very Poor";
-                color = "#ef4444";
+            try {
+                const url = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}` +
+                    `&current=us_aqi,pm10,pm2_5,carbon_monoxide,nitrogen_dioxide,sulphur_dioxide,ozone&timezone=auto`;
+                const res = await fetch(url);
+                const air = await res.json();
+                const cur = (air && air.current) || {};
+
+                setPollutants(cur);
+
+                const aqi = cur.us_aqi;
+                renderAqi(aqi);
+                document.getElementById("aqiPlan").innerHTML =
+                    buildAqiPlan(aqi, air, { lat: parseFloat(lat), lon: parseFloat(lon), name: placeName });
+            } catch (error) {
+                console.error("Air Quality Fetch Failure:", error);
+                statusEl.innerHTML = "Air-quality data unavailable for this point";
+                document.getElementById("aqiPlan").innerHTML =
+                    `<div class="forecast-card">AMBU could not reach the air-quality network for this location. Try another nearby point.</div>`;
+            }
+        }
+
+        function setPollutants(cur) {
+            const put = (id, v) => {
+                document.getElementById(id).innerHTML = (v == null || !isFinite(v)) ? "--" : Math.round(v * 10) / 10;
+            };
+            put("pm25", cur.pm2_5);
+            put("pm10", cur.pm10);
+            put("no2", cur.nitrogen_dioxide);
+            put("o3", cur.ozone);
+            put("so2", cur.sulphur_dioxide);
+            put("co", cur.carbon_monoxide);
+        }
+
+        function aqiBand(aqi) {
+            if (aqi <= 50)  return { status: "Good", color: "#22c55e" };
+            if (aqi <= 100) return { status: "Moderate", color: "#eab308" };
+            if (aqi <= 150) return { status: "Unhealthy for Sensitive Groups", color: "#f97316" };
+            if (aqi <= 200) return { status: "Unhealthy", color: "#ef4444" };
+            if (aqi <= 300) return { status: "Very Unhealthy", color: "#a855f7" };
+            return { status: "Hazardous", color: "#7f1d1d" };
+        }
+
+        function renderAqi(aqi) {
+            const circle = document.getElementById("aqiCircle");
+            const statusEl = document.getElementById("aqiStatus");
+            const n = Number(aqi);
+
+            if (aqi == null || !isFinite(n)) {
+                circle.innerHTML = "--";
+                circle.style.color = "#64748b";
+                circle.style.borderColor = "#64748b";
+                statusEl.innerHTML = "No AQI reading at this point";
+                statusEl.style.color = "#cbd5e1";
+                return;
             }
 
-            let circle = document.getElementById("aqiCircle");
-            circle.innerHTML = aqi;
-            circle.style.color = color;
-            circle.style.borderColor = color;
+            const band = aqiBand(n);
+            circle.innerHTML = Math.round(n);
+            circle.style.color = band.color;
+            circle.style.borderColor = band.color;
+            statusEl.innerHTML = band.status;
+            statusEl.style.color = band.color;
+        }
 
-            document.getElementById("aqiStatus").innerHTML = status;
-            document.getElementById("aqiStatus").style.color = color;
+        /////////////////////////////////////////////////////
+        // AMBU AQI ADVICE ENGINE
+        // (same graded plan used on the AMBU website)
+        /////////////////////////////////////////////////////
+        const CLEANEST = {
+            world: [
+                "Zurich, Switzerland and Reykjavik, Iceland routinely record annual PM2.5 near 4 µg/m³ — under a third of the WHO guideline.",
+                "Nuuk (Greenland), Wellington (New Zealand) and Helsinki (Finland) are consistently ranked among the cleanest-air capitals on Earth, with AQI usually in the 5–20 band.",
+                "By IQAir's world air quality reports, Finland, Iceland, Estonia, New Zealand and Australia are the least polluted countries in the world."
+            ],
+            india: [
+                "Aizawl in Mizoram is repeatedly measured as the cleanest-air city in India — its hill forests, low vehicle density and near-absence of heavy industry keep PM2.5 at a fraction of the plains.",
+                "Other consistently clean Indian cities include Shillong, Gangtok, Madikeri, Kohima and the Andaman capital Port Blair.",
+                "Under the National Clean Air Programme, Indore, Surat and Agra have posted some of the largest PM10 reductions of any Indian city."
+            ]
+        };
+
+        const TIERS = [
+            { max: 50, title: "Good (0–50) — hold the line", actions: [
+                ["🌳", "Air is already at target. Protect it: keep tree cover, avoid open waste burning and keep walking/cycling routes in daily use."],
+                ["🚲", "Lock in habits — short trips on foot or by cycle prevent the slow slide back into the 50–100 band."]
+            ]},
+            { max: 100, title: "Moderate (51–100) — small shifts are enough", actions: [
+                ["🚌", "Shift 2–3 trips a week to public transport, carpooling or cycling; road transport is usually the largest single local source in this band."],
+                ["🌱", "Plant and maintain native trees along roads — Neem, Peepal, Arjun and Jamun are strong particulate trappers."],
+                ["🔥", "Stop garden-waste and leaf burning entirely; compost instead."],
+                ["🔌", "Switch to LED lighting and 5-star appliances — lower grid demand means fewer thermal-plant emissions."]
+            ]},
+            { max: 150, title: "Unhealthy for sensitive groups (101–150) — act now", actions: [
+                ["🚗", "Cut private-vehicle use: prefer metro/bus, keep engines tuned, get PUC checks done and never idle at signals for more than 30 seconds."],
+                ["⚡", "Prefer EVs, CNG or hybrids over old diesel vehicles when replacing a vehicle — pre-BS-IV diesel is disproportionately dirty."],
+                ["🧱", "Insist that nearby construction sites use dust screens, water sprinkling and covered material transport."],
+                ["🌳", "Push for mini-forests (Miyawaki plots) on vacant municipal land — dense plantings cut local PM measurably."],
+                ["🍳", "Replace any solid-fuel cooking or heating with LPG, induction or electric."]
+            ]},
+            { max: 200, title: "Unhealthy (151–200) — collective action needed", actions: [
+                ["🚇", "Make public transport the default, not the exception; a single full bus removes roughly 40 cars from the road."],
+                ["🏭", "Report visibly emitting industry, brick kilns and diesel gensets to the state pollution control board — gensets alone can dominate a neighbourhood's NO₂."],
+                ["🗑️", "Zero tolerance for waste burning: segregate at source, compost wet waste, hand dry waste to recyclers."],
+                ["🛣️", "Demand mechanised road sweeping and paved shoulders — road dust is often 20–40% of urban PM10."],
+                ["🌞", "Move homes and societies to rooftop solar to displace diesel backup power."]
+            ]},
+            { max: 300, title: "Very unhealthy (201–300) — emergency-grade response", actions: [
+                ["😷", "Health first: N95/FFP2 masks outdoors, HEPA purifiers indoors, no outdoor exercise, keep children and elders inside."],
+                ["🚫", "Support odd-even or congestion-pricing style curbs and a ban on entry of old commercial diesel vehicles into the city core."],
+                ["🌾", "Attack stubble and biomass burning in the surrounding belt through bio-decomposer schemes, happy-seeder machinery and crop-residue buy-back."],
+                ["🏗️", "Halt non-essential construction and demolition until levels fall; enforce anti-smog guns at large sites."],
+                ["🌳", "Launch a city-scale plantation and green-belt programme — target 33% canopy along arterial roads and around industrial zones."],
+                ["🔋", "Convert municipal fleets, buses and last-mile delivery to electric on a fixed deadline."]
+            ]},
+            { max: Infinity, title: "Hazardous (301+) — public health emergency", actions: [
+                ["🚨", "Treat this as an emergency: stay indoors, seal windows, run purifiers, and seek medical advice for any breathing difficulty."],
+                ["🏫", "Schools and outdoor work should be suspended; shift to remote work where possible."],
+                ["⛔", "Enforce a full stop on construction, demolition, brick kilns, diesel gensets and open burning across the airshed."],
+                ["🚛", "Divert non-destined trucks away from the city and restrict all but essential private vehicles."],
+                ["🤝", "The fix is regional, not municipal — neighbouring districts must act together on crop residue, industry and power generation in the same airshed."],
+                ["🌳", "Simultaneously begin long-horizon work: mass afforestation, wetland restoration and a hard shift to renewable electricity."]
+            ]}
+        ];
+
+        const POLLUTANT_NOTES = [
+            { key: "pm2_5", limit: 15, icon: "🫁", label: v =>
+                `PM2.5 at ${v} µg/m³ is above the WHO 24-hour guideline of 15 — this is combustion smoke (vehicles, burning, coal). Target vehicle exhaust and open burning first.` },
+            { key: "pm10", limit: 45, icon: "🌫️", label: v =>
+                `PM10 at ${v} µg/m³ exceeds the WHO guideline of 45 — this is coarse dust from roads, construction and unpaved surfaces. Water-sprinkling, paving and dust screens give the fastest gains.` },
+            { key: "nitrogen_dioxide", limit: 25, icon: "🚗", label: v =>
+                `NO₂ at ${v} µg/m³ is high — an almost pure traffic and diesel-generator signature. Fewer diesel kilometres will move this number within weeks.` },
+            { key: "ozone", limit: 100, icon: "☀️", label: v =>
+                `Ozone at ${v} µg/m³ is elevated — it is not emitted directly but cooked from vehicle and solvent fumes in sunlight. Cutting petrol vapour, paints and traffic reduces it.` }
+        ];
+
+        function gapAdvice(aqi) {
+            if (aqi == null) return "";
+            if (aqi <= 50) return "This city is already inside the healthy band (AQI ≤ 50). The job now is to keep it there.";
+            const cut = Math.round(((aqi - 50) / aqi) * 100);
+            return `To reach the healthy target of AQI 50, this city needs roughly a ${cut}% reduction in its current pollution load.`;
+        }
+
+        function buildAqiPlan(aqi, air, place) {
+            const n = Number(aqi);
+            if (aqi == null || !isFinite(n)) {
+                return `<div class="forecast-card">No AQI reading is available for this exact point, so AMBU cannot grade an action plan. Try a nearby city centre.</div>`;
+            }
+            aqi = n;
+
+            const tier = TIERS.find(t => aqi <= t.max) || TIERS[TIERS.length - 1];
+            const value = Math.round(aqi);
+
+            const notes = [];
+            POLLUTANT_NOTES.forEach(p => {
+                const v = air && air.current ? air.current[p.key] : null;
+                if (v != null && isFinite(v) && v > p.limit) notes.push([p.icon, p.label(Math.round(v))]);
+            });
+
+            const indian = place && place.lat > 6 && place.lat < 37 && place.lon > 68 && place.lon < 98;
+            const factList = indian
+                ? [CLEANEST.india[Math.floor(Math.random() * CLEANEST.india.length)], CLEANEST.world[Math.floor(Math.random() * CLEANEST.world.length)]]
+                : [CLEANEST.world[Math.floor(Math.random() * CLEANEST.world.length)], CLEANEST.india[0]];
+
+            const where = place && place.name ? ` for ${place.name}` : "";
+
+            return `
+              <div class="plan-card">
+                <div class="plan-head">
+                  <span class="plan-badge">AQI ${value}${where}</span>
+                  <span class="plan-tier">${(tier && tier.title) || "Air quality"}</span>
+                </div>
+                <p class="plan-gap">${gapAdvice(aqi)}</p>
+                ${notes.length ? `<div class="plan-notes">${notes.map(([i, t]) =>
+                    `<div class="rec"><i>${i}</i><span>${t}</span></div>`).join("")}</div>` : ""}
+                <div class="plan-actions">
+                  ${((tier && tier.actions) || []).map(([i, t]) => `<div class="rec"><i>${i}</i><span>${t}</span></div>`).join("")}
+                </div>
+                <div class="clean-fact">
+                  <h4>Cleanest air on Earth — for perspective</h4>
+                  ${factList.map(f => `<p>🌍 ${f}</p>`).join("")}
+                </div>
+                <a class="ambu-cta" href="https://ambu-the-weather-forecaster.netlify.app/chatbot.html" target="_blank" rel="noopener">Ask AMBU more about this →</a>
+              </div>`;
         }
 
         /////////////////////////////////////////////////////
@@ -530,25 +863,29 @@
 
             displayCoordinates(lat, lon);
 
+            let locationName = "Selected Area";
             try {
                 let reverseURL = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`;
                 let response = await fetch(reverseURL);
                 let data = await response.json();
 
-                let locationName = "Selected Area";
                 if (data && data.address) {
                     locationName = data.address.city || data.address.town || data.address.village || data.address.state || "Selected Coordinates";
                 }
 
                 document.getElementById("cityInput").value = locationName;
-                updateMap(lat, lon, locationName);
-                fetchWeather(lat, lon);
             } catch (error) {
                 console.error("Reverse Geocode Exception:", error);
-                updateMap(lat, lon, "Target Location");
-                fetchWeather(lat, lon);
+                locationName = "Target Location";
             }
+
+            updateMap(lat, lon, locationName);
+            fetchWeather(lat, lon);
+            fetchAirQuality(lat, lon, locationName);
         });
+
+        // No default city: the dashboard stays blank until the user
+        // searches a city or clicks anywhere on the map.
     </script>
 </body>
 </html>
